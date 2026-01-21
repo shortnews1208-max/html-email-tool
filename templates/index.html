@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Email Sender</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 30px; }
+        form { background: white; padding: 20px; border-radius: 10px; }
+        input, textarea, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📧 HTML Email Sender Tool</h2>
+
+{% if message %}
+<p><b>{{ message }}</b></p>
+{% endif %}
+
+<form method="POST">
+    <input type="email" name="sender" placeholder="Sender Gmail" required>
+    <input type="password" name="password" placeholder="Gmail App Password" required>
+    <input type="email" name="receiver" placeholder="Receiver Email" required>
+    <input type="text" name="subject" placeholder="Email Subject" required>
+    <textarea name="html" rows="10" placeholder="Paste HTML Email Code here" required></textarea>
+    <button type="submit">Send Email</button>
+</form>
+
+</body>
+</html>
